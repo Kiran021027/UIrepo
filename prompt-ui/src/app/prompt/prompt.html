@@ -1,0 +1,9 @@
+<div>
+  <textarea [(ngModel)]="promptText" placeholder="Enter your prompt"></textarea>
+  <button (click)="sendPrompt()">Send</button>
+</div>
+
+<div *ngIf="response">
+  <h2>Response:</h2>
+  <pre>{{ response | json }}</pre>
+</div>
