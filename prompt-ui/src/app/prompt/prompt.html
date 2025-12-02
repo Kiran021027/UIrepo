@@ -1,9 +1,17 @@
-<div>
-  <textarea [(ngModel)]="promptText" placeholder="Enter your prompt"></textarea>
-  <button (click)="sendPrompt()">Send</button>
+<div class="prompt-container">
+  <textarea [(ngModel)]="promptText" placeholder="Enter Question to which you don't know the answer here"></textarea>
+
+  <button (click)="sendPrompt()" [disabled]="loading">
+    <span *ngIf="!loading">Send</span>
+    <span *ngIf="loading" class="loader"></span>
+  </button>
 </div>
 
-<div *ngIf="response">
+<div *ngIf="response" class="response-container">
   <h2>Response:</h2>
-  <pre>{{ response }}</pre>
+
+  <!-- Copy button inside container, top-right corner -->
+  <button class="copy-btn top-right" (click)="copyResponse()">Copy</button>
+
+  <pre class="response-scroll">{{ response }}</pre>
 </div>
